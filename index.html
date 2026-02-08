@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Draisineken - Fietsclub Herne</title>
+    <link href="https://fonts.googleapis.com/css2?family=Staatliches&family=Work+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a5f3f;
+            --primary-dark: #0f3d28;
+            --accent: #e85d04;
+            --accent-light: #faa307;
+            --background: #fafaf8;
+            --surface: #ffffff;
+            --text: #1a1a1a;
+            --text-light: #666666;
+            --border: #e0e0de;
+            --shadow: rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-30px, 30px) rotate(180deg); }
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-family: 'Staatliches', cursive;
+            font-size: 4rem;
+            letter-spacing: 3px;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            font-weight: 300;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 0.95; }
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--surface);
+            box-shadow: 0 2px 10px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            display: block;
+            padding: 1.2rem 2rem;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 80%;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Section Styles */
+        section {
+            display: none;
+            animation: sectionFadeIn 0.5s ease-out;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes sectionFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            font-family: 'Staatliches', cursive;
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+        }
+
+        /* Info Cards */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px var(--shadow);
+            border-left: 4px solid var(--accent);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .info-card h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .info-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* Event Calendar */
+        .calendar-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .calendar-controls button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .calendar-controls button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .calendar-controls h3 {
+            font-family: 'Staatliches', cursive;
+            font-size: 2rem;
+            color: var(--primary);
+            letter-spacing: 2px;
+        }
+
+        .events-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .event-item {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px var(--shadow);
+            border-left: 5px solid var(--accent);
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 2rem;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .event-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .event-date {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 100px;
+        }
+
+        .event-date .day {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: 'Staatliches', cursive;
+            line-height: 1;
+        }
+
+        .event-date .month {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        .event-info h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .event-info p {
+            color: var(--text-light);
+            margin: 0.3rem 0;
+        }
+
+        .event-type {
+            background: var(--accent-light);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Add Event Form */
+        .add-event-form {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px var(--shadow);
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .add-event-form.active {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background: var(--border);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0ce;
+        }
+
+        /* Forum Styles */
+        .forum-container {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .new-post-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        .new-post-btn:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 93, 4, 0.3);
+        }
+
+        .new-post-form {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px var(--shadow);
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .new-post-form.active {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .forum-post {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px var(--shadow);
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .forum-post:hover {
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .post-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .post-meta {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .post-content {
+            color: var(--text);
+            line-height: 1.8;
+            margin: 1.5rem 0;
+        }
+
+        .post-footer {
+            display: flex;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .post-stat {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Comments */
+        .comments-section {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--border);
+        }
+
+        .comment {
+            background: var(--background);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 3px solid var(--accent-light);
+        }
+
+        .comment-author {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .comment-text {
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .comment-form {
+            margin-top: 1rem;
+        }
+
+        .comment-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Work Sans', sans-serif;
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .comment-form button {
+            margin-top: 0.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .comment-form button:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Staatliches', cursive;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            display: block;
+            margin: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-light);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .event-item {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .event-date {
+                justify-self: center;
+            }
+
+            nav a {
+                padding: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .calendar-controls {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Draisineken</h1>
+            <p class="tagline">Fietsclub Herne - Samen fietsen sinds 1975</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#calendar" class="nav-link">Agenda</a></li>
+            <li><a href="#forum" class="nav-link">Rittenverslagen</a></li>
+            <li><a href="#about" class="nav-link">Over Ons</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Home Section -->
+        <section id="home" class="active">
+            <h2>Welkom bij Draisineken</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>🚴‍♂️ Clubritten</h3>
+                    <p>Elke week organiseren we groepsritten voor verschillende niveaus. Of je nu een ervaren wielertoerist bent of net begint, er is een groep voor jou!</p>
+                </div>
+                <div class="info-card">
+                    <h3>📅 Evenementen</h3>
+                    <p>Van de Herfstrit tot meerdaagse tochten - bekijk onze volledige agenda en schrijf je in voor komende evenementen.</p>
+                </div>
+                <div class="info-card">
+                    <h3>👥 Gemeenschap</h3>
+                    <p>Meer dan 50 jaar fietspassie! Deel je ervaringen op ons forum en maak deel uit van onze hechte fietsgemeenschap.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; background: var(--surface); padding: 2rem; border-radius: 12px; box-shadow: 0 2px 15px var(--shadow);">
+                <h3 style="color: var(--primary); font-size: 1.8rem; margin-bottom: 1rem;">Actueel</h3>
+                <p style="color: var(--text-light); line-height: 1.8; margin-bottom: 1rem;">
+                    <strong>Startuur Clubritten</strong><br>
+                    Oktober - November: 9u
+                </p>
+                <p style="color: var(--text-light); line-height: 1.8;">
+                    Ontmoetingspunt: Parochielokaal, Lindestraat 11, Herne
+                </p>
+            </div>
+        </section>
+
+        <!-- Calendar Section -->
+        <section id="calendar">
+            <h2>Agenda</h2>
+            <button class="new-post-btn" onclick="toggleEventForm()">+ Nieuw Evenement</button>
+            
+            <div class="add-event-form" id="eventForm">
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Nieuw Evenement Toevoegen</h3>
+                <form id="addEventForm" onsubmit="addEvent(event)">
+                    <div class="form-group">
+                        <label>Evenement Naam</label>
+                        <input type="text" name="eventName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Datum</label>
+                        <input type="date" name="eventDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Tijd</label>
+                        <input type="time" name="eventTime" value="09:00" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Type</label>
+                        <select name="eventType" required>
+                            <option value="Clubrit">Clubrit</option>
+                            <option value="MTB">MTB</option>
+                            <option value="Gravel">Gravel</option>
+                            <option value="Evenement">Evenement</option>
+                            <option value="Meerdaagse">Meerdaagse</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Locatie</label>
+                        <input type="text" name="eventLocation" placeholder="Parochielokaal, Lindestraat 11">
+                    </div>
+                    <div class="form-group">
+                        <label>Beschrijving</label>
+                        <textarea name="eventDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Toevoegen</button>
+                        <button type="button" class="btn btn-secondary" onclick="toggleEventForm()">Annuleren</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="calendar-controls">
+                <button onclick="changeMonth(-1)">← Vorige</button>
+                <h3 id="currentMonth"></h3>
+                <button onclick="changeMonth(1)">Volgende →</button>
+            </div>
+
+            <div class="events-list" id="eventsList">
+                <!-- Events will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Forum Section -->
+        <section id="forum">
+            <h2>Rittenverslagen</h2>
+            <button class="new-post-btn" onclick="togglePostForm()">+ Nieuw Verslag</button>
+            
+            <div class="new-post-form" id="postForm">
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem;">Nieuw Rittenverslag</h3>
+                <form id="addPostForm" onsubmit="addPost(event)">
+                    <div class="form-group">
+                        <label>Titel</label>
+                        <input type="text" name="postTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Auteur</label>
+                        <input type="text" name="postAuthor" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Verslag</label>
+                        <textarea name="postContent" rows="6" required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Plaatsen</button>
+                        <button type="button" class="btn btn-secondary" onclick="togglePostForm()">Annuleren</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="forum-container" id="forumPosts">
+                <!-- Forum posts will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2>Over Draisineken</h2>
+            <div style="background: var(--surface); padding: 2.5rem; border-radius: 12px; box-shadow: 0 2px 15px var(--shadow);">
+                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-light); margin-bottom: 1.5rem;">
+                    Fietsclub Draisineken Herne bestaat sinds 1975 en is een actieve vereniging voor fietstoerisme. 
+                    De naam "Draisineken" is een knipoog naar Karl Drais, de Duitse uitvinder van de draisine – 
+                    de loopfiets die als voorloper van de moderne fiets wordt beschouwd.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-light); margin-bottom: 1.5rem;">
+                    Onder de vlag van gezonde sportbeleving en warme vriendschap vinden jong en oud, 
+                    mannen en vrouwen er hun plekje. We organiseren wekelijkse clubritten, 
+                    jaarlijkse evenementen en meerdaagse tochten in binnen- en buitenland.
+                </p>
+                <h3 style="color: var(--primary); font-size: 1.8rem; margin: 2rem 0 1rem;">Bestuur</h3>
+                <ul style="color: var(--text-light); line-height: 2; list-style-position: inside;">
+                    <li><strong>Voorzitter & Penningmeester:</strong> Jean-Marie Dierickx</li>
+                    <li><strong>Secretaris & Kledijcoördinator:</strong> Alain Van den Berghe</li>
+                    <li><strong>Erevoorzitter:</strong> Luc Roosens</li>
+                    <li><strong>Communicatie:</strong> Andreas De Boe</li>
+                    <li><strong>Parcoursbouwer & Logistiek:</strong> Maxime Cobbaert</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Contact</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>📍 Adres</h3>
+                    <p>Parochielokaal<br>Lindestraat 11<br>1540 Herne</p>
+                </div>
+                <div class="info-card">
+                    <h3>📞 Telefoon</h3>
+                    <p>Jean-Marie: 0478/54 98 35<br>Luc: 0476/21 05 45</p>
+                </div>
+                <div class="info-card">
+                    <h3>🌐 Online</h3>
+                    <p>Website: draisineken.be<br>Facebook: Cycling Draisineken Herne</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Draisineken</h3>
+                <p>Fietsclub Herne sinds 1975</p>
+                <p>Samen fietsen, gezond bewegen</p>
+            </div>
+            <div class="footer-section">
+                <h3>Snelle Links</h3>
+                <a href="#home">Home</a>
+                <a href="#calendar">Agenda</a>
+                <a href="#forum">Rittenverslagen</a>
+                <a href="#about">Over Ons</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Lindestraat 11, Herne</p>
+                <p>0478/54 98 35</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Draisineken Herne - Alle rechten voorbehouden
+        </div>
+    </footer>
+
+    <script>
+        // Navigation
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                
+                // Update active nav link
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                
+                // Show target section
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === targetId) {
+                        section.classList.add('active');
+                    }
+                });
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Calendar functionality
+        let currentDate = new Date();
+        let events = [
+            {
+                name: "Clubrit",
+                date: new Date(2026, 1, 14),
+                time: "09:00",
+                type: "Clubrit",
+                location: "Parochielokaal, Lindestraat 11",
+                description: "Wekelijkse clubrit - Groep 1 (25-26 km/u) en Groep 2 (21-22 km/u)"
+            },
+            {
+                name: "Clubrit",
+                date: new Date(2026, 1, 21),
+                time: "09:00",
+                type: "Clubrit",
+                location: "Parochielokaal, Lindestraat 11",
+                description: "Wekelijkse clubrit - Groep 1 (25-26 km/u) en Groep 2 (21-22 km/u)"
+            },
+            {
+                name: "Clubrit",
+                date: new Date(2026, 1, 28),
+                time: "09:00",
+                type: "Clubrit",
+                location: "Parochielokaal, Lindestraat 11",
+                description: "Wekelijkse clubrit - Groep 1 (25-26 km/u) en Groep 2 (21-22 km/u)"
+            }
+        ];
+
+        function updateCalendar() {
+            const monthNames = ["Januari", "Februari", "Maart", "April", "Mei", "Juni",
+                "Juli", "Augustus", "September", "Oktober", "November", "December"];
+            
+            document.getElementById('currentMonth').textContent = 
+                `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+            
+            displayEvents();
+        }
+
+        function displayEvents() {
+            const eventsList = document.getElementById('eventsList');
+            const currentMonth = currentDate.getMonth();
+            const currentYear = currentDate.getFullYear();
+            
+            const filteredEvents = events.filter(event => 
+                event.date.getMonth() === currentMonth && 
+                event.date.getFullYear() === currentYear
+            ).sort((a, b) => a.date - b.date);
+            
+            if (filteredEvents.length === 0) {
+                eventsList.innerHTML = '<p class="loading">Geen evenementen deze maand</p>';
+                return;
+            }
+            
+            eventsList.innerHTML = filteredEvents.map(event => {
+                const dayNames = ['Zo', 'Ma', 'Di', 'Wo', 'Do', 'Vr', 'Za'];
+                const monthNames = ['Jan', 'Feb', 'Mrt', 'Apr', 'Mei', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dec'];
+                
+                return `
+                    <div class="event-item">
+                        <div class="event-date">
+                            <div class="day">${event.date.getDate()}</div>
+                            <div class="month">${monthNames[event.date.getMonth()]}</div>
+                        </div>
+                        <div class="event-info">
+                            <h3>${event.name}</h3>
+                            <p><strong>🕐 ${event.time}</strong></p>
+                            <p>📍 ${event.location}</p>
+                            ${event.description ? `<p>${event.description}</p>` : ''}
+                        </div>
+                        <div class="event-type">${event.type}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function changeMonth(delta) {
+            currentDate.setMonth(currentDate.getMonth() + delta);
+            updateCalendar();
+        }
+
+        function toggleEventForm() {
+            const form = document.getElementById('eventForm');
+            form.classList.toggle('active');
+        }
+
+        function addEvent(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            
+            const newEvent = {
+                name: formData.get('eventName'),
+                date: new Date(formData.get('eventDate')),
+                time: formData.get('eventTime'),
+                type: formData.get('eventType'),
+                location: formData.get('eventLocation') || 'Parochielokaal, Lindestraat 11',
+                description: formData.get('eventDescription')
+            };
+            
+            events.push(newEvent);
+            events.sort((a, b) => a.date - b.date);
+            
+            e.target.reset();
+            toggleEventForm();
+            updateCalendar();
+            
+            alert('Evenement toegevoegd!');
+        }
+
+        // Forum functionality
+        let posts = [
+            {
+                id: 1,
+                title: "Prachtige Herfstrit in het Pajottenland",
+                author: "Luc Roosens",
+                date: new Date(2026, 1, 1),
+                content: "Wat een geweldige rit hadden we afgelopen zondag! Het weer was perfect, de routes waren goed uitgezet en de sfeer was fantastisch. We hebben genoten van de mooie vergezichten over het Pajottenland. De koffie- en taartenstop in het dorpscafé was ook zeer geslaagd. Bedankt aan iedereen die mee was!",
+                comments: [
+                    {
+                        author: "Jean-Marie",
+                        text: "Inderdaad een topdag! De nieuwe leden voelden zich ook meteen thuis.",
+                        date: new Date(2026, 1, 1)
+                    }
+                ]
+            }
+        ];
+
+        function displayPosts() {
+            const forumContainer = document.getElementById('forumPosts');
+            
+            if (posts.length === 0) {
+                forumContainer.innerHTML = '<p class="loading">Nog geen verslagen geplaatst</p>';
+                return;
+            }
+            
+            forumContainer.innerHTML = posts.sort((a, b) => b.date - a.date).map(post => `
+                <div class="forum-post">
+                    <div class="post-header">
+                        <div>
+                            <h3 class="post-title">${post.title}</h3>
+                            <p class="post-meta">Door ${post.author} op ${post.date.toLocaleDateString('nl-BE')}</p>
+                        </div>
+                    </div>
+                    <div class="post-content">${post.content}</div>
+                    <div class="post-footer">
+                        <span class="post-stat">💬 ${post.comments.length} reactie(s)</span>
+                    </div>
+                    <div class="comments-section">
+                        <h4 style="color: var(--primary); margin-bottom: 1rem;">Reacties</h4>
+                        ${post.comments.map(comment => `
+                            <div class="comment">
+                                <div class="comment-author">${comment.author}</div>
+                                <div class="comment-text">${comment.text}</div>
+                            </div>
+                        `).join('')}
+                        <div class="comment-form">
+                            <textarea placeholder="Schrijf een reactie..." id="comment-${post.id}"></textarea>
+                            <button onclick="addComment(${post.id})">Reactie plaatsen</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function togglePostForm() {
+            const form = document.getElementById('postForm');
+            form.classList.toggle('active');
+        }
+
+        function addPost(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            
+            const newPost = {
+                id: posts.length + 1,
+                title: formData.get('postTitle'),
+                author: formData.get('postAuthor'),
+                date: new Date(),
+                content: formData.get('postContent'),
+                comments: []
+            };
+            
+            posts.push(newPost);
+            e.target.reset();
+            togglePostForm();
+            displayPosts();
+            
+            alert('Verslag geplaatst!');
+        }
+
+        function addComment(postId) {
+            const commentText = document.getElementById(`comment-${postId}`).value.trim();
+            const authorName = prompt('Uw naam:');
+            
+            if (commentText && authorName) {
+                const post = posts.find(p => p.id === postId);
+                post.comments.push({
+                    author: authorName,
+                    text: commentText,
+                    date: new Date()
+                });
+                
+                displayPosts();
+            }
+        }
+
+        // Initialize
+        updateCalendar();
+        displayPosts();
+    </script>
+</body>
+</html>
